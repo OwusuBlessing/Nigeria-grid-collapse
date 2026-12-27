@@ -1,0 +1,25 @@
+report_id,event_date,event_time,collapse_type,claim,publisher,published_date,url,notes
+M2022-01,2022-09-26,10:51,partial,collapse,Nairametrics,2022-09-27,https://nairametrics.com/2022/09/27/tcn-says-grid-collapse-restored-blames-sudden-drop-in-system-frequency,Quotes TCN; fills the September 2022 collapse that NERC counts but does not date
+M2024-01,2024-02-04,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-02,2024-03-28,16:28,unknown,collapse,NigerianEye,2024-03-30,https://www.nigerianeye.com/2024/03/national-grid-successfully-restored.html,Quotes TCN and AEDC
+M2024-03,2024-03-28,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-04,2024-04-15,02:41,partial,collapse,ICIR,2024-04-15,https://www.icirnigeria.org/tcn-confirms-grid-restoration-after-sixth-collapse-in-2024/,Quotes TCN; headline calls it the sixth of the year
+M2024-05,2024-04-15,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-06,2024-07-06,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-07,2024-07-06,15:09,partial,collapse,WithinNigeria,2024-07-07,https://www.withinnigeria.com/news/2024/07/07/national-grid-fully-restored-after-collapse-tcn/,Quotes TCN
+M2024-08,2024-08-05,14:47,unknown,not_collapse,BusinessDay,,https://businessday.ng/news/article/tcn-denies-grid-collapse-blames-egbin-substation/,TCN says a line fault cut supply to some areas but was not a system collapse
+M2024-09,2024-08-05,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-10,2024-10-14,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-11,2024-10-14,18:48,partial,collapse,THISDAY,2024-10-16,https://www.thisdaylive.com/2024/10/16/tcn-says-recovery-almost-complete-as-power-grid-collapses-twice-in-24-hours/,Quotes TCN
+M2024-12,2024-10-15,,partial,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-13,2024-10-15,09:17,unknown,collapse,THISDAY,2024-10-16,https://www.thisdaylive.com/2024/10/16/tcn-says-recovery-almost-complete-as-power-grid-collapses-twice-in-24-hours/,Time from Ikeja Electric; TCN calls it a setback in recovery at about 10:24
+M2024-14,2024-10-19,08:15,unknown,collapse,Nairametrics,2024-10-19,https://nairametrics.com/2024/10/19/blackout-national-grid-system-now-fully-restored-says-tcn/,TCN calls it a temporary disturbance
+M2024-15,2024-10-19,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,Described as a disturbance
+M2024-16,2024-10-22,04:53,unknown,not_collapse,Nairametrics,2024-10-22,https://nairametrics.com/2024/10/22/northern-nigerian-states-face-blackout-amid-disruption-of-tcns-transmission-lines/,TCN reports a line outage in the north; other coverage suggests it began on Monday 21 October
+M2024-17,2024-10-22,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,Limited to some northern states
+M2024-18,2024-11-05,,partial,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-19,2024-11-05,13:52,partial,collapse,THISDAY,2024-11-05,https://www.thisdaylive.com/2024/11/05/another-nationwide-blackout-as-power-grid-collapses-again/,Quotes TCN
+M2024-20,2024-11-07,11:29,unknown,collapse,Nairametrics,2024-11-07,https://nairametrics.com/2024/11/07/breaking-blackout-as-national-grid-collapses-for-the-tenth-time-in-2024/,Time from distribution company notices
+M2024-21,2024-11-07,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,
+M2024-22,2024-12-11,,unknown,collapse,Premium Times,2025-01-04,https://www.premiumtimesng.com/business/business-news/764940-2024-in-review-key-events-that-shaped-nigerias-power-sector.html,Called the twelfth of the year
+M2024-23,2024-12-11,14:09,unknown,collapse,THISDAY,2024-12-12,https://www.thisdaylive.com/2024/12/12/national-power-grid-collapses-again-12th-time-this-year-alone/,Same article quotes Jos Disco at about 13:33

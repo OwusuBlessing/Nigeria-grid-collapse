@@ -1,6 +1,8 @@
 # Data
 
-**Status:** draft. Columns and rules may change once the sources have been checked.
+**Status:** draft. NERC monthly counts cover 2013–2025, plus quarterly counts for
+January–June 2026. NERC event dates cover 2021 to June 2026. Media reports cover
+2024 and one 2022 collapse that NERC counts but does not date. Columns and rules may change once the sources have been checked.
 
 - `raw/` holds reports as collected. Corrections are added as new rows or notes;
   existing records are not overwritten.
@@ -15,10 +17,24 @@ One row per report, so one collapse can have several rows.
 | `report_id` | Unique ID for the report |
 | `event_date` | Date of the collapse, `YYYY-MM-DD` |
 | `event_time` | Local time (WAT), `HH:MM`; blank if not reported |
-| `collapse_type` | `total`, `partial` or `unknown` |
+| `collapse_type` | `total`, `partial` or `unknown`, as the report describes it |
+| `claim` | `collapse`, or `not_collapse` if the report says it was a lesser fault |
 | `publisher` | Who published the report |
 | `published_date` | Publication date, `YYYY-MM-DD` |
 | `url` | Link to the report |
+| `notes` | Anything unclear or disputed |
+
+## `raw/nerc_events.csv`
+
+One row per dated collapse in a NERC quarterly report.
+
+| Column | Meaning |
+|---|---|
+| `record_id` | Unique ID for the record |
+| `event_date`, `event_time` | When it happened (WAT); time is blank if not given |
+| `collapse_type` | `total` or `partial` |
+| `restored_date`, `restored_time` | Full restoration; blank if not given |
+| `document`, `pdf_page`, `url` | Where the record appears |
 | `notes` | Anything unclear or disputed |
 
 ## `raw/nerc_counts.csv`
@@ -35,7 +51,7 @@ One row per reporting period and collapse type.
 
 ## `processed/events.csv`
 
-One row per distinct collapse, listing the `report_id`s that support it.
+One row per distinct collapse, listing the media and NERC records that support it.
 
 ## Rules still to decide
 

@@ -1,0 +1,26 @@
+record_id,event_date,event_time,collapse_type,restored_date,restored_time,document,pdf_page,url,notes
+N2021-01,2021-02-17,,partial,,,2021 Q1 report,31,https://nerc.gov.ng/wp-content/uploads/2021/12/NERC%20QUARTERLY%20REPORT_Q1%202021.pdf,
+N2021-02,2021-05-12,,total,,,2021 Q2 report,29,https://nerc.gov.ng/wp-content/uploads/2021/12/NERC%20QUARTERLY%20REPORT_%20Q2%202021.pdf,
+N2021-03,2021-07-28,,total,,,2021 Q3 report,32,https://nerc.gov.ng/wp-content/uploads/2022/07/2021_Q3_REPORT.pdf,
+N2021-04,2021-08-23,13:06,partial,,,2021 Q3 report,32,https://nerc.gov.ng/wp-content/uploads/2022/07/2021_Q3_REPORT.pdf,
+N2022-01,2022-03-14,10:40,total,,,2022 Q1 report,32,https://nerc.gov.ng/wp-content/uploads/2023/01/Final%202022_Q1_Report_04.01.2023.pdf,Restoration began at 11:09. Annual table counts one of the two March 2022 collapses as partial
+N2022-02,2022-03-15,17:10,total,2022-03-15,17:45,2022 Q1 report,32,https://nerc.gov.ng/wp-content/uploads/2023/01/Final%202022_Q1_Report_04.01.2023.pdf,Annual table counts one of the two March 2022 collapses as partial
+N2022-03,2022-04-08,18:30,total,,,2022 Q2 report,34,https://nerc.gov.ng/wp-content/uploads/2023/02/NERC%20Second%20Quarter%202022%20Report_070223.pdf,Restoration began at 00:41 on 9 April
+N2022-04,2022-06-12,18:49,total,,,2022 Q2 report,34,https://nerc.gov.ng/wp-content/uploads/2023/02/NERC%20Second%20Quarter%202022%20Report_070223.pdf,Restoration began at 19:19
+N2022-05,2022-07-20,11:27,total,,,2022 Q3 report,33,https://nerc.gov.ng/wp-content/uploads/2023/06/2022_Q3%20Report.pdf,"Report table also shows 18:30; 11:27 fits its text, which says restoration began at 12:00, 33 minutes later"
+N2023-01,2023-09-14,00:41,total,,,2023 Q3 report,34,https://nerc.gov.ng/wp-content/uploads/2024/02/NERCThirdQuarter2023Report.pdf,Type from annual report table
+N2023-02,2023-09-19,11:31,total,,,2023 Q3 report,34,https://nerc.gov.ng/wp-content/uploads/2024/02/NERCThirdQuarter2023Report.pdf,Type from annual report table
+N2023-03,2023-12-11,13:48,total,,,2023 Q4 report,36,https://nerc.gov.ng/wp-content/uploads/2024/04/2023_Q4_Report_Final-1.pdf,Type from annual report table
+N2024-01,2024-02-04,,partial,,,2024 Q1 report,36,https://nerc.gov.ng/wp-content/uploads/2024/07/2024_Q1-Report_v1YA.pdf,Time not given
+N2024-02,2024-03-28,16:27,total,,,2024 Q1 report,37,https://nerc.gov.ng/wp-content/uploads/2024/07/2024_Q1-Report_v1YA.pdf,Time is when the first generating units were lost
+N2024-03,2024-04-15,02:41,partial,,,2024 Q2 report,36,https://nerc.gov.ng/wp-content/uploads/2024/10/NERC_2024_Q2_Report.pdf,
+N2024-04,2024-07-06,,partial,,,2024 Q3 report,36,https://nerc.gov.ng/wp-content/uploads/2024/12/2024_Q3-Report.pdf,Time not given
+N2024-05,2024-10-14,18:48,partial,2024-10-15,16:14,2024 Q4 report,33,https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf,
+N2024-06,2024-10-19,08:15,total,2024-10-19,17:57,2024 Q4 report,33,https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf,
+N2024-07,2024-11-05,13:52,partial,2024-11-05,23:37,2024 Q4 report,33,https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf,
+N2024-08,2024-11-07,11:29,total,2024-11-08,10:59,2024 Q4 report,33,https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf,
+N2024-09,2024-12-11,13:32,total,2024-12-11,20:07,2024 Q4 report,33,https://nerc.gov.ng/wp-content/uploads/2025/03/2024_Q4-Report.pdf,Annual report monthly table records this month as partial
+N2025-01,2025-09-10,11:20,total,2025-09-10,11:48,2025 Q3 report,35,https://nerc.gov.ng/wp-content/uploads/2026/01/2025_Q3-Report.pdf,
+N2025-02,2025-12-29,14:01,partial,2025-12-29,14:30,2025 Q4 report,34,https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf,
+N2026-01,2026-01-23,12:40,total,,,2026 Q1 report,34,https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf,
+N2026-02,2026-01-27,10:48,partial,,,2026 Q1 report,34,https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf,
