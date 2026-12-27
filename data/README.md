@@ -51,9 +51,26 @@ One row per reporting period and collapse type.
 
 ## `processed/events.csv`
 
-One row per distinct collapse, listing the media and NERC records that support it.
+One row per distinct event. Every event is kept and flagged, so an analysis can choose
+which to include. The main analysis uses the rows where `in_nerc` is true.
 
-## Rules still to decide
+| Column | Meaning |
+|---|---|
+| `event_date`, `event_time` | When it happened (WAT) |
+| `collapse_type` | NERC's type if available, otherwise the media's |
+| `date_source` | `nerc` or `media` |
+| `in_nerc` | NERC counts it, whether or not NERC gives its date |
+| `in_media` | At least one collected media report calls it a collapse |
+| `disputed` | At least one report says it was not a collapse |
+| `during_restoration` | It began before the previous collapse was fully restored |
+| `source_ids` | The NERC and media records that support it |
 
-- When a second collapse during restoration counts as a new event.
-- How to settle reports that disagree on date or type.
+## Rules
+
+- **Failed restarts:** a second failure before full restoration is flagged, and is not
+  a new collapse in the main analysis. This can only be detected where NERC gives a
+  restoration time.
+- **Matching:** media reports are matched to NERC records by date.
+- **Undated NERC collapses:** a media date is used only when the undisputed candidates
+  in a period are exactly as many as the collapses NERC leaves undated.
+- **Conflicting types:** the NERC quarterly report is used over its annual table.
