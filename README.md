@@ -2,7 +2,20 @@
 
 A point-process analysis of national grid collapses, 2013–2026.
 
-**Status:** project set up. Data collection has not started, so there are no results yet.
+**Status:** data collected and explored. The four models below have not been fitted yet.
+
+## First look
+
+NERC recorded 151 collapses from 2013 to 2025. Exact dates are available for the 26
+collapses from 2021 to June 2026.
+
+![Collapses per year](reports/figures/yearly_counts.png)
+
+- Monthly counts are far more bunched than a constant-rate random process would give
+  (dispersion index 1.98, where about 1 is random).
+- Some bunching remains after allowing each year its own rate (index 1.31, p = 0.006).
+  This does not show that one collapse triggers another: risk can also change within
+  a year.
 
 ## Question
 
@@ -43,4 +56,11 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv sync
 uv run pytest
 uv run ruff check .
+```
+
+Then run the numbered scripts in order:
+
+```bash
+uv run python scripts/01_build_dataset.py
+uv run python scripts/02_explore.py
 ```
