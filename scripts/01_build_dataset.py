@@ -17,6 +17,9 @@ def main() -> None:
     validate.validate_nerc_counts(nerc_counts)
     validate.validate_media_reports(media)
 
+    single = events.find_single_source_events(nerc_events, media)
+    if single:
+        raise SystemExit(f"Events with only one publisher: {single}")
     table = events.build_events(nerc_events, nerc_counts, media)
     mismatches = events.find_count_mismatches(table, nerc_counts, DATED_FROM)
     if len(mismatches):

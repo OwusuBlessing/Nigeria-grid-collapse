@@ -27,13 +27,18 @@ missed about a third of the time.
 |---|---|---|---|
 | NERC, total collapses only | 16 | Constant Poisson | 0.27 |
 | **NERC (main analysis)** | 26 | Constant Poisson | 0.19 |
-| NERC plus two disputed media events | 28 | Constant Poisson | 0.11 |
-| NERC plus one failed restart | 27 | Hawkes, by 0.4 | 0.03 |
-| All reported events | 29 | Hawkes, by 1.0 | 0.02 |
+| NERC plus five disputed media events | 31 | Constant Poisson | 0.21 |
+| NERC plus three failed restarts | 29 | Hawkes, by 4.7 | 0.002 |
+| All reported events | 34 | Hawkes, by 4.7 | 0.002 |
 
-One event decides it: the failure on 15 October 2024, while the grid was still being
-restored from the day before. Media reports were collected in detail for 2024 only, so
-this is not yet a full comparison of the sources.
+Media reports add eight events that NERC does not count. The five disputed ones, which
+the operator called line faults, make no difference. The three failed restarts do:
+8 April 2022, 14 September 2023 and 15 October 2024. Each came while the grid was still
+being restored from a collapse.
+
+This is partly true by definition, since a failed restart always follows closely on a
+collapse. It shows that the grid is fragile during restoration, not that a collapse
+raises the risk once the grid has recovered.
 
 ### Earlier years were bunched
 

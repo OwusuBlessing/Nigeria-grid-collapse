@@ -100,44 +100,44 @@
       "mean_delay_days": 2.46420334984991,
       "triggering_p_value": 0.27386306846576713
     },
-    "nerc_plus_failed_restart": {
-      "events": 27,
-      "best": "constant_hawkes",
-      "aic_above_best": {
-        "constant_poisson": 0.42533901821735753,
-        "varying_poisson": 2.826680791949343,
-        "constant_hawkes": 0.0,
-        "varying_hawkes": 4.497469988565456
-      },
-      "alpha": 0.13814037321761805,
-      "mean_delay_days": 2.589915691715542,
-      "triggering_p_value": 0.02798600699650175
-    },
-    "nerc_plus_disputed": {
-      "events": 28,
-      "best": "constant_poisson",
-      "aic_above_best": {
-        "constant_poisson": 0.0,
-        "varying_poisson": 0.9240834068364734,
-        "constant_hawkes": 1.5725314958777403,
-        "varying_hawkes": 3.9352031946330044
-      },
-      "alpha": 0.11859745030339572,
-      "mean_delay_days": 4.275533975322414,
-      "triggering_p_value": 0.1089455272363818
-    },
-    "all_reported": {
+    "nerc_plus_failed_restarts": {
       "events": 29,
       "best": "constant_hawkes",
       "aic_above_best": {
-        "constant_poisson": 1.6763895211503836,
-        "varying_poisson": 1.0125888732530939,
+        "constant_poisson": 7.527945609586254,
+        "varying_poisson": 10.198949164456394,
         "constant_hawkes": 0.0,
-        "varying_hawkes": 2.5110976624969226
+        "varying_hawkes": 4.699737561207371
       },
-      "alpha": 0.16287601511488284,
-      "mean_delay_days": 3.2456371680955014,
-      "triggering_p_value": 0.017491254372813594
+      "alpha": 0.20850340069387013,
+      "mean_delay_days": 1.8972665762744796,
+      "triggering_p_value": 0.0024987506246876563
+    },
+    "nerc_plus_disputed": {
+      "events": 31,
+      "best": "constant_poisson",
+      "aic_above_best": {
+        "constant_poisson": 0.0,
+        "varying_poisson": 3.6790531417198054,
+        "constant_hawkes": 2.698197163450345,
+        "varying_hawkes": 7.102601801954904
+      },
+      "alpha": 0.21696860523925568,
+      "mean_delay_days": 42.65326320384591,
+      "triggering_p_value": 0.21189405297351324
+    },
+    "all_reported": {
+      "events": 34,
+      "best": "constant_hawkes",
+      "aic_above_best": {
+        "constant_poisson": 5.766869998362722,
+        "varying_poisson": 8.985336917921018,
+        "constant_hawkes": 0.0,
+        "varying_hawkes": 4.6598911254671975
+      },
+      "alpha": 0.18765423988589472,
+      "mean_delay_days": 2.105951556366346,
+      "triggering_p_value": 0.0024987506246876563
     }
   }
 }

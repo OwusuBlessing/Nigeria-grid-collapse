@@ -12,6 +12,7 @@ def nerc_events():
     ]
     columns = ["record_id", "event_date", "event_time", "collapse_type"]
     table = pd.DataFrame(rows, columns=columns + ["restored_date", "restored_time"])
+    table["event_id"] = table["event_date"] + "a"
     table["event_date"] = pd.to_datetime(table["event_date"])
     table["restored_date"] = pd.to_datetime(table["restored_date"])
     return table.assign(url="https://example.org")
@@ -28,6 +29,8 @@ def media():
     ]
     columns = ["report_id", "event_date", "event_time", "collapse_type", "claim"]
     table = pd.DataFrame(rows, columns=columns)
+    table["event_id"] = table["event_date"] + "a"
+    table["publisher"] = table["report_id"]
     table["event_date"] = pd.to_datetime(table["event_date"])
     return table.assign(url="https://example.org", published_date=table["event_date"])
 

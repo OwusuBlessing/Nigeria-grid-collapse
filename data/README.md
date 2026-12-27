@@ -1,8 +1,7 @@
 # Data
 
-**Status:** draft. NERC monthly counts cover 2013–2025, plus quarterly counts for
-January–June 2026. NERC event dates cover 2021 to June 2026. Media reports cover
-2024 and one 2022 collapse that NERC counts but does not date. Columns and rules may change once the sources have been checked.
+**Coverage:** NERC monthly counts for 2013–2025, plus quarterly counts for January–June
+2026. NERC event dates and media reports for 2021 to June 2026.
 
 - `raw/` holds reports as collected. Corrections are added as new rows or notes;
   existing records are not overwritten.
@@ -14,8 +13,9 @@ One row per report, so one collapse can have several rows.
 
 | Column | Meaning |
 |---|---|
-| `report_id` | Unique ID for the report |
-| `event_date` | Date of the collapse, `YYYY-MM-DD` |
+| `report_id` | Unique ID for the row |
+| `event_id` | The event it describes (see Rules) |
+| `event_date` | Date as reported, `YYYY-MM-DD` |
 | `event_time` | Local time (WAT), `HH:MM`; blank if not reported |
 | `collapse_type` | `total`, `partial` or `unknown`, as the report describes it |
 | `claim` | `collapse`, or `not_collapse` if the report says it was a lesser fault |
@@ -31,6 +31,7 @@ One row per dated collapse in a NERC quarterly report.
 | Column | Meaning |
 |---|---|
 | `record_id` | Unique ID for the record |
+| `event_id` | The event it describes (see Rules) |
 | `event_date`, `event_time` | When it happened (WAT); time is blank if not given |
 | `collapse_type` | `total` or `partial` |
 | `restored_date`, `restored_time` | Full restoration; blank if not given |
@@ -56,21 +57,35 @@ which to include. The main analysis uses the rows where `in_nerc` is true.
 
 | Column | Meaning |
 |---|---|
+| `event_id` | See Rules |
 | `event_date`, `event_time` | When it happened (WAT) |
 | `collapse_type` | NERC's type if available, otherwise the media's |
 | `date_source` | `nerc` or `media` |
 | `in_nerc` | NERC counts it, whether or not NERC gives its date |
 | `in_media` | At least one collected media report calls it a collapse |
 | `disputed` | At least one report says it was not a collapse |
-| `during_restoration` | It began before the previous collapse was fully restored |
+| `during_restoration` | NERC does not list it, and it began before the previous collapse was fully restored |
 | `source_ids` | The NERC and media records that support it |
 
 ## Rules
 
-- **Failed restarts:** a second failure before full restoration is flagged, and is not
-  a new collapse in the main analysis. This can only be detected where NERC gives a
-  restoration time.
-- **Matching:** media reports are matched to NERC records by date.
+- **Event IDs:** the event's date, then `a` for the first failure that day and `b` for
+  the second. They are assigned by hand, because reports of one event can disagree on
+  its date or time.
+- **Two sources:** an event that NERC does not date needs reports from at least two
+  publishers. This leaves out collapses on 11 March, 12 March and 10 April 2024, which
+  only The Punch was found to mention and which do not fit the operator's own count.
+- **Failed restarts:** a failure before full restoration is flagged, and is not a new
+  collapse in the main analysis. If NERC gives no restoration time, 24 hours is
+  assumed; the longest it reports is 23.5 hours.
 - **Undated NERC collapses:** a media date is used only when the undisputed candidates
   in a period are exactly as many as the collapses NERC leaves undated.
 - **Conflicting types:** the NERC quarterly report is used over its annual table.
+
+## Known weak points
+
+- **8 April 2022, second failure:** one report gives 20:50 that evening, others 01:00 the
+  next day. The earlier time is used.
+- **14 September 2023, second failure:** no time is reported. The operator called it a
+  setback, not a collapse. It is counted as a collapse only by inference from The Punch.
+- Media coverage was searched by hand and is not exhaustive.

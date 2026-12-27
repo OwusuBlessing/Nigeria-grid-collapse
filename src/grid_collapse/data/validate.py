@@ -5,12 +5,15 @@ import pandas as pd
 NERC_TYPES = {"total", "partial"}
 MEDIA_TYPES = NERC_TYPES | {"unknown"}
 CLAIMS = {"collapse", "not_collapse"}
+EVENT_ID_PATTERN = r"\d{4}-\d{2}-\d{2}[a-z]"
 TIME_PATTERN = r"(?:[01]\d|2[0-3]):[0-5]\d"
 
 
 def validate_nerc_events(events: pd.DataFrame) -> None:
     problems = _check_records(events, "record_id", NERC_TYPES)
     problems += _check_times(events, "restored_time")
+    repeated = events["event_id"].duplicated()
+    problems += _describe(events, repeated, "record_id", "repeated event ID")
     start = to_timestamp(events["event_date"], events["event_time"])
     end = to_timestamp(events["restored_date"], events["restored_time"])
     problems += _describe(events, end < start, "record_id", "restored before collapse")
@@ -55,6 +58,7 @@ def _check_records(table: pd.DataFrame, key: str, types: set[str]) -> list[str]:
         "duplicate ID": table[key].duplicated(),
         "missing date": table["event_date"].isna(),
         "unknown collapse type": ~table["collapse_type"].isin(types),
+        "invalid event ID": ~table["event_id"].str.fullmatch(EVENT_ID_PATTERN),
         "missing link": ~table["url"].str.startswith("https://"),
     }
     problems = []

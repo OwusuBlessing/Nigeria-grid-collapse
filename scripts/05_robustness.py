@@ -63,11 +63,12 @@ def compare_eras(counts: pd.DataFrame) -> dict:
 
 def event_sets(events: pd.DataFrame) -> dict[str, pd.DataFrame]:
     nerc, restart = events["in_nerc"], events["during_restoration"]
+    disputed = events["disputed"] & ~restart
     return {
         "nerc": events[nerc],
         "nerc_total_only": events[nerc & (events["collapse_type"] == "total")],
-        "nerc_plus_failed_restart": events[nerc | restart],
-        "nerc_plus_disputed": events[nerc | events["disputed"]],
+        "nerc_plus_failed_restarts": events[nerc | restart],
+        "nerc_plus_disputed": events[nerc | disputed],
         "all_reported": events,
     }
 
