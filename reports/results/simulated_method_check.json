@@ -1,0 +1,177 @@
+{
+  "note": "SIMULATED data with known parameters. Not evidence about the real grid.",
+  "settings": {
+    "data_sets_per_scenario": 500,
+    "memory_days": 5
+  },
+  "scenarios": {
+    "no_triggering": {
+      "true_alpha": 0.0,
+      "mean_events": 26.258,
+      "aic_picks_a_hawkes_model": 0.032,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.05,
+        "alpha_median": 0.027729596930060954,
+        "alpha_90_percent_range": [
+          0.0,
+          0.24671608716511606
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.05,
+        "alpha_median": 0.0,
+        "alpha_90_percent_range": [
+          0.0,
+          0.09766362570500257
+        ]
+      }
+    },
+    "weak_triggering": {
+      "true_alpha": 0.2,
+      "mean_events": 25.428,
+      "aic_picks_a_hawkes_model": 0.55,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.662,
+        "alpha_median": 0.1910279272049254,
+        "alpha_90_percent_range": [
+          0.02574716723259382,
+          0.40890544259803213
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.574,
+        "alpha_median": 0.13429611345413375,
+        "alpha_90_percent_range": [
+          0.0,
+          0.3538043738257845
+        ]
+      }
+    },
+    "medium_triggering": {
+      "true_alpha": 0.4,
+      "mean_events": 25.886,
+      "aic_picks_a_hawkes_model": 0.888,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.942,
+        "alpha_median": 0.38432126985194276,
+        "alpha_90_percent_range": [
+          0.144951079723779,
+          0.6055581122694942
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.904,
+        "alpha_median": 0.32405390181663596,
+        "alpha_90_percent_range": [
+          0.06751681162744584,
+          0.5536643884806915
+        ]
+      }
+    },
+    "strong_triggering": {
+      "true_alpha": 0.6,
+      "mean_events": 24.342,
+      "aic_picks_a_hawkes_model": 0.952,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.968,
+        "alpha_median": 0.55170521271107,
+        "alpha_90_percent_range": [
+          0.2270468238111723,
+          0.7568561320925915
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.938,
+        "alpha_median": 0.5139597657981088,
+        "alpha_90_percent_range": [
+          0.16716095773442038,
+          0.7296055848011909
+        ]
+      }
+    },
+    "bad_years_only": {
+      "true_alpha": 0.0,
+      "mean_events": 26.128,
+      "aic_picks_a_hawkes_model": 0.044,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.216,
+        "alpha_median": 0.13293103972263362,
+        "alpha_90_percent_range": [
+          0.0,
+          0.5127994898231469
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.066,
+        "alpha_median": 0.0,
+        "alpha_90_percent_range": [
+          0.0,
+          0.13865534769243706
+        ]
+      }
+    },
+    "bad_spells_only": {
+      "true_alpha": 0.0,
+      "mean_events": 26.154,
+      "aic_picks_a_hawkes_model": 0.32,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.372,
+        "alpha_median": 0.15796457167850736,
+        "alpha_90_percent_range": [
+          0.0,
+          0.3988855747809115
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.324,
+        "alpha_median": 0.08297059793629392,
+        "alpha_90_percent_range": [
+          0.0,
+          0.33255987591524183
+        ]
+      }
+    },
+    "full_period_no_triggering": {
+      "true_alpha": 0.0,
+      "mean_events": 150.83,
+      "aic_picks_a_hawkes_model": 0.058,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.05,
+        "alpha_median": 0.02514314973567925,
+        "alpha_90_percent_range": [
+          0.0,
+          0.2379444341589069
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.05,
+        "alpha_median": 0.0,
+        "alpha_90_percent_range": [
+          0.0,
+          0.050676915460302036
+        ]
+      }
+    },
+    "full_period_weak_triggering": {
+      "true_alpha": 0.2,
+      "mean_events": 149.876,
+      "aic_picks_a_hawkes_model": 0.962,
+      "constant_baseline": {
+        "detected_at_5_percent": 0.964,
+        "alpha_median": 0.2021354178848475,
+        "alpha_90_percent_range": [
+          0.08801390527467759,
+          0.3173992352591008
+        ]
+      },
+      "varying_baseline": {
+        "detected_at_5_percent": 0.95,
+        "alpha_median": 0.15647570345230238,
+        "alpha_90_percent_range": [
+          0.05284565314033188,
+          0.2615105707445177
+        ]
+      }
+    }
+  }
+}

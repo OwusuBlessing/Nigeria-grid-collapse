@@ -2,7 +2,8 @@
 
 A point-process analysis of national grid collapses, 2013–2026.
 
-**Status:** data collected and explored. The four models below have not been fitted yet.
+**Status:** data collected and explored. The four models below are built and
+checked on simulated data, but not yet fitted to the real data.
 
 ## First look
 
@@ -63,4 +64,5 @@ Then run the numbered scripts in order:
 ```bash
 uv run python scripts/01_build_dataset.py
 uv run python scripts/02_explore.py
+uv run python scripts/03_check_method.py  # simulated data only
 ```
