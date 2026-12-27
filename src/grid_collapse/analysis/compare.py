@@ -3,6 +3,7 @@
 import numpy as np
 
 from grid_collapse.analysis.fit import Fit, fit
+from grid_collapse.analysis.simulate import simulate
 from grid_collapse.models.baseline import Baseline
 from grid_collapse.models.point_process import PointProcess
 
@@ -35,3 +36,24 @@ def excitation_gain(fits: dict[str, Fit], baseline: str) -> float:
     """
     excited, poisson = fits[f"{baseline}_hawkes"], fits[f"{baseline}_poisson"]
     return 2 * (excited.log_likelihood - poisson.log_likelihood)
+
+
+def triggering_p_value(
+    edges: tuple[float, ...], times: np.ndarray, n_simulations: int, seed: int = 0
+) -> float:
+    """Chance of a gain this large, over a constant baseline, without triggering."""
+    models = {
+        name: model
+        for name, model in four_models(edges).items()
+        if name.startswith("constant")
+    }
+    fits = fit_all(models, times)
+    observed = excitation_gain(fits, "constant")
+    poisson = fits["constant_poisson"]
+    rng = np.random.default_rng(seed)
+    as_large = 0
+    for _ in range(n_simulations):
+        fake = simulate(poisson.model.baseline, poisson.rates, 0.0, 1.0, rng)
+        gain = excitation_gain(fit_all(models, fake), "constant") if len(fake) else 0.0
+        as_large += gain >= observed - 1e-9
+    return (as_large + 1) / (n_simulations + 1)

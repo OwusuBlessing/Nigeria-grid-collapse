@@ -6,7 +6,4 @@ Each script calls code in `src/grid_collapse` and saves the output. Run them in 
 2. `02_explore.py`: yearly counts, timeline, gaps and simple randomness tests
 3. `03_check_method.py`: test the method on **simulated** collapses with known answers
 4. `04_fit_models.py`: fit and compare the four models on the real data
-
-Still to come:
-
-5. `05_robustness.py`: repeat with other event rules and sources
+5. `05_robustness.py`: repeat with other periods, event definitions and sources

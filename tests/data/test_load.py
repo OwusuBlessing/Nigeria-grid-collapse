@@ -20,3 +20,13 @@ def test_bad_date_is_rejected(tmp_path):
     (tmp_path / load.NERC_COUNTS_FILE).write_text(HEADER + row)
     with pytest.raises(ValueError):
         load.load_nerc_counts(tmp_path)
+
+
+def test_event_flags_are_true_or_false(tmp_path):
+    header = "event_date,event_time,in_nerc,in_media,disputed,during_restoration\n"
+    row = "2024-10-15,,False,True,False,True\n"
+    (tmp_path / load.EVENTS_FILE).write_text(header + row)
+    event = load.load_events(tmp_path).iloc[0]
+    assert not event["in_nerc"]
+    assert event["in_media"]
+    assert event["event_time"] == ""

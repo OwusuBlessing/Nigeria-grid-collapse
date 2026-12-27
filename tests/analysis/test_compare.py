@@ -19,3 +19,11 @@ def test_strong_triggering_is_chosen_and_gain_is_not_negative():
     assert compare.best_by_aic(fits).endswith("hawkes")
     assert compare.excitation_gain(fits, "constant") > 10
     assert compare.excitation_gain(fits, "varying") >= 0
+
+
+def test_triggering_p_value_is_small_only_with_triggering():
+    baseline, rng = Baseline((0.0, 4000.0)), np.random.default_rng(9)
+    triggered = simulate(baseline, [0.01], 0.6, 0.5, rng)
+    even = np.arange(50.0, 4000.0, 100.0)
+    assert compare.triggering_p_value(EDGES, triggered, 60) < 0.05
+    assert compare.triggering_p_value(EDGES, even, 60) > 0.5

@@ -67,6 +67,30 @@ def dispersion_test(
     )
 
 
+def detection_rate_after_thinning(
+    counts: np.ndarray,
+    exposure: np.ndarray,
+    groups: np.ndarray,
+    n_events: int,
+    n_repeats: int = 500,
+    seed: int = 0,
+) -> float:
+    """How often bunching would still be found with only `n_events` of the events.
+
+    Keeps a random subset of the events each time. Shows whether a quieter period
+    looks random only because it has fewer events. Thinning keeps changes in risk but
+    breaks up most triggered pairs, so this speaks to changing risk, not triggering.
+    """
+    rng = np.random.default_rng(seed)
+    counts = np.asarray(counts, dtype=int)
+    found = 0
+    for repeat in range(n_repeats):
+        kept = rng.multivariate_hypergeometric(counts, n_events)
+        result = dispersion_test(kept, exposure, groups, 1_000, seed=repeat)
+        found += result.p_value <= 0.05
+    return found / n_repeats
+
+
 def gaps_in_days(dates: np.ndarray) -> np.ndarray:
     """Days between consecutive events."""
     days = np.sort(np.asarray(dates, dtype="datetime64[D]"))

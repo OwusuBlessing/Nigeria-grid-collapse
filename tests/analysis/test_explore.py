@@ -1,7 +1,11 @@
 import numpy as np
 import pytest
 
-from grid_collapse.analysis.explore import dispersion_test, gaps_in_days
+from grid_collapse.analysis.explore import (
+    detection_rate_after_thinning,
+    dispersion_test,
+    gaps_in_days,
+)
 
 DAYS = np.full(120, 30)
 YEARS = np.repeat(np.arange(10), 12)
@@ -42,3 +46,11 @@ def test_no_events_is_an_error():
 def test_gaps_are_sorted_whole_days():
     dates = np.array(["2024-10-19", "2024-10-14", "2024-11-05"], dtype="datetime64")
     assert gaps_in_days(dates).tolist() == [5, 17]
+
+
+def test_fewer_events_make_bunching_harder_to_find():
+    counts = np.where(np.arange(120) % 12 < 2, 5, 0)
+    many = detection_rate_after_thinning(counts, DAYS, YEARS, 90, n_repeats=40)
+    few = detection_rate_after_thinning(counts, DAYS, YEARS, 8, n_repeats=40)
+    assert many == 1
+    assert few < 0.8

@@ -15,6 +15,7 @@ from grid_collapse.analysis.clock import days_since, year_edges
 from grid_collapse.analysis.diagnostics import residual_distance, shuffle_test
 from grid_collapse.analysis.fit import Fit
 from grid_collapse.analysis.simulate import simulate
+from grid_collapse.data.load import load_events
 
 ROOT = Path(__file__).resolve().parents[1]
 FIRST, LAST = "2021-01-01", "2026-06-30"
@@ -43,13 +44,8 @@ def share_at_least(simulated: pd.Series, observed: float) -> float:
 
 
 def main() -> None:
-    events = pd.read_csv(
-        ROOT / "data" / "processed" / "events.csv",
-        parse_dates=["event_date"],
-        dtype={"event_time": str},
-        keep_default_na=False,
-    )
-    events = events[events["in_nerc"].astype(str) == "True"]
+    events = load_events(ROOT / "data" / "processed")
+    events = events[events["in_nerc"]]
     times = days_since(FIRST, events["event_date"], events["event_time"])
     times = np.sort(times.to_numpy())
     edges = year_edges(FIRST, LAST)

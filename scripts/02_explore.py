@@ -8,7 +8,7 @@ import pandas as pd
 
 from grid_collapse import plots
 from grid_collapse.analysis.explore import dispersion_test, gaps_in_days
-from grid_collapse.data.load import load_nerc_counts
+from grid_collapse.data.load import load_events, load_nerc_counts
 
 ROOT = Path(__file__).resolve().parents[1]
 MONTHLY_UNTIL = "2025-12-31"  # later NERC counts are quarterly
@@ -24,9 +24,7 @@ def main() -> None:
     monthly["all"] = monthly["total"] + monthly["partial"]
     days, years = monthly.index.days_in_month, monthly.index.year
 
-    events = pd.read_csv(
-        ROOT / "data" / "processed" / "events.csv", parse_dates=["event_date"]
-    )
+    events = load_events(ROOT / "data" / "processed")
     events = events[events["in_nerc"]]
     gaps = gaps_in_days(events["event_date"].to_numpy())
     mean_gap = ((DATED_UNTIL - DATED_FROM).days + 1) / len(events)

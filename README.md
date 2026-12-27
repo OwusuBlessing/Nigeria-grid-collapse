@@ -3,7 +3,8 @@
 A point-process analysis of national grid collapses, 2013–2026.
 
 **Status:** the four models are fitted to the collapses with exact dates (2021 to June
-2026). Checks against other event rules and sources are still to come.
+2026) and checked against other event rules, sources and periods. The paper is still
+to be written.
 
 ## Result so far
 
@@ -16,9 +17,30 @@ For the 26 dated collapses, the simplest model has the lowest AIC:
 | Time-varying Poisson | 3.8 | none |
 | Hawkes, time-varying baseline | 7.0 | 0.07 |
 
-Adding triggering does not improve the fit by more than chance would (p = 0.22). With
+Adding triggering does not improve the fit by more than chance would (p = 0.19). With
 26 events this does not rule out weak triggering: in simulations, alpha = 0.2 was
 missed about a third of the time.
+
+### The answer depends on what counts as a collapse
+
+| Events included | Number | Best model by AIC | p-value for triggering |
+|---|---|---|---|
+| NERC, total collapses only | 16 | Constant Poisson | 0.27 |
+| **NERC (main analysis)** | 26 | Constant Poisson | 0.19 |
+| NERC plus two disputed media events | 28 | Constant Poisson | 0.11 |
+| NERC plus one failed restart | 27 | Hawkes, by 0.4 | 0.03 |
+| All reported events | 29 | Hawkes, by 1.0 | 0.02 |
+
+One event decides it: the failure on 15 October 2024, while the grid was still being
+restored from the day before. Media reports were collected in detail for 2024 only, so
+this is not yet a full comparison of the sources.
+
+### Earlier years were bunched
+
+Monthly counts for 2013–2020 are more bunched than chance, even with a separate rate
+for each year (index 1.53, p = 0.001). Those for 2021–2025 are not (0.97, p = 0.52).
+This may only reflect fewer events: thinned to the recent rate, the earlier bunching
+would be detected just 28% of the time.
 
 ## First look
 
@@ -81,4 +103,5 @@ uv run python scripts/01_build_dataset.py
 uv run python scripts/02_explore.py
 uv run python scripts/03_check_method.py  # simulated data only
 uv run python scripts/04_fit_models.py
+uv run python scripts/05_robustness.py
 ```

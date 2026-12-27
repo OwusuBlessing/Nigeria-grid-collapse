@@ -1,0 +1,143 @@
+{
+  "eras": {
+    "all": {
+      "2013-2020": {
+        "collapses": 127,
+        "constant_rate": {
+          "index": 1.9307633574665646,
+          "random_low": 0.7422711416898072,
+          "random_high": 1.3066786634107357,
+          "p_value": 4.999750012499375e-05
+        },
+        "rate_varies_by_year": {
+          "index": 1.526994591226629,
+          "random_low": 0.7423857741510623,
+          "random_high": 1.3082788128174723,
+          "p_value": 0.0010999450027498626
+        }
+      },
+      "2021-2025": {
+        "collapses": 24,
+        "constant_rate": {
+          "index": 0.9497184380875768,
+          "random_low": 0.6962657967795503,
+          "random_high": 1.4115820944743835,
+          "p_value": 0.5556722163891805
+        },
+        "rate_varies_by_year": {
+          "index": 0.9720907429611545,
+          "random_low": 0.7482541840420734,
+          "random_high": 1.3710485923512892,
+          "p_value": 0.5222738863056847
+        }
+      },
+      "old_bunching_found_at_recent_rate": {
+        "events_kept": 38,
+        "share_found": 0.28
+      }
+    },
+    "total": {
+      "2013-2020": {
+        "collapses": 100,
+        "constant_rate": {
+          "index": 1.7551248120300753,
+          "random_low": 0.7441513306765245,
+          "random_high": 1.3161323968988092,
+          "p_value": 9.99950002499875e-05
+        },
+        "rate_varies_by_year": {
+          "index": 1.4825124389228128,
+          "random_low": 0.7510494131964525,
+          "random_high": 1.2977368770467084,
+          "p_value": 0.001799910004499775
+        }
+      },
+      "2021-2025": {
+        "collapses": 13,
+        "constant_rate": {
+          "index": 0.952093760076264,
+          "random_low": 0.788260363656755,
+          "random_high": 1.4231147747823525,
+          "p_value": 0.5610219489025549
+        },
+        "rate_varies_by_year": {
+          "index": 0.9999250570218314,
+          "random_low": 0.8435304659498208,
+          "random_high": 1.3290299742819895,
+          "p_value": 0.38823058847057645
+        }
+      },
+      "old_bunching_found_at_recent_rate": {
+        "events_kept": 21,
+        "share_found": 0.184
+      }
+    }
+  },
+  "event_definitions": {
+    "nerc": {
+      "events": 26,
+      "best": "constant_poisson",
+      "aic_above_best": {
+        "constant_poisson": 0.0,
+        "varying_poisson": 3.752356485234202,
+        "constant_hawkes": 2.5549714325233026,
+        "varying_hawkes": 6.994778739957212
+      },
+      "alpha": 0.08578632630964929,
+      "mean_delay_days": 3.206530104799449,
+      "triggering_p_value": 0.191904047976012
+    },
+    "nerc_total_only": {
+      "events": 16,
+      "best": "constant_poisson",
+      "aic_above_best": {
+        "constant_poisson": 0.0,
+        "varying_poisson": 6.248961991198996,
+        "constant_hawkes": 3.208465670213627,
+        "varying_hawkes": 10.01536538979434
+      },
+      "alpha": 0.05565544909551695,
+      "mean_delay_days": 2.46420334984991,
+      "triggering_p_value": 0.27386306846576713
+    },
+    "nerc_plus_failed_restart": {
+      "events": 27,
+      "best": "constant_hawkes",
+      "aic_above_best": {
+        "constant_poisson": 0.42533901821735753,
+        "varying_poisson": 2.826680791949343,
+        "constant_hawkes": 0.0,
+        "varying_hawkes": 4.497469988565456
+      },
+      "alpha": 0.13814037321761805,
+      "mean_delay_days": 2.589915691715542,
+      "triggering_p_value": 0.02798600699650175
+    },
+    "nerc_plus_disputed": {
+      "events": 28,
+      "best": "constant_poisson",
+      "aic_above_best": {
+        "constant_poisson": 0.0,
+        "varying_poisson": 0.9240834068364734,
+        "constant_hawkes": 1.5725314958777403,
+        "varying_hawkes": 3.9352031946330044
+      },
+      "alpha": 0.11859745030339572,
+      "mean_delay_days": 4.275533975322414,
+      "triggering_p_value": 0.1089455272363818
+    },
+    "all_reported": {
+      "events": 29,
+      "best": "constant_hawkes",
+      "aic_above_best": {
+        "constant_poisson": 1.6763895211503836,
+        "varying_poisson": 1.0125888732530939,
+        "constant_hawkes": 0.0,
+        "varying_hawkes": 2.5110976624969226
+      },
+      "alpha": 0.16287601511488284,
+      "mean_delay_days": 3.2456371680955014,
+      "triggering_p_value": 0.017491254372813594
+    }
+  }
+}
