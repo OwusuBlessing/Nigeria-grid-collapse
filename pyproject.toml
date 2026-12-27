@@ -16,6 +16,10 @@ dev = [
     "pytest",
     "ruff",
 ]
+paper = [
+    "pypandoc-binary",
+    "typst",
+]
 
 [build-system]
 requires = ["hatchling"]

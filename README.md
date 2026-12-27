@@ -3,8 +3,11 @@
 A point-process analysis of national grid collapses, 2013–2026.
 
 **Status:** the four models are fitted to the collapses with exact dates (2021 to June
-2026) and checked against other event rules, sources and periods. The paper is still
-to be written.
+2026) and checked against other event rules, sources and periods.
+
+**Paper:** [PDF](reports/paper/paper.pdf) · [Markdown](reports/paper/paper.md) ·
+[references](reports/paper/references.bib) (BibTeX, can be imported into Zotero).
+This is a working paper and has not been peer reviewed.
 
 ## Result so far
 
@@ -109,4 +112,13 @@ uv run python scripts/02_explore.py
 uv run python scripts/03_check_method.py  # simulated data only
 uv run python scripts/04_fit_models.py
 uv run python scripts/05_robustness.py
+uv run --group paper python scripts/06_build_paper.py
 ```
+
+## Licence
+
+- **Code:** [MIT](LICENSE)
+- **Paper, figures and compiled data:** [CC BY 4.0](LICENSE-CC-BY-4.0.txt). The linked
+  NERC reports and news articles belong to their publishers.
+- **Citation style** (`reports/paper/apa.csl`): from the Citation Style Language
+  project, CC BY-SA 3.0
