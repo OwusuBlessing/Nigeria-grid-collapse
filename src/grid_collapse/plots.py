@@ -114,6 +114,34 @@ def gap_distribution(gaps: np.ndarray, mean_gap: float) -> Figure:
     return figure
 
 
+def fitted_risk(risk: pd.Series, events: pd.Series) -> Figure:
+    """Modelled risk over time, with a mark on the axis for each collapse."""
+    figure, axes = _canvas(
+        "Collapse risk if triggering is assumed (not the best model)", grid="y"
+    )
+    axes.plot(
+        risk.index,
+        risk,
+        color=COLOURS["total"],
+        linewidth=1.5,
+        label="Fitted rate (Hawkes, constant baseline)",
+    )
+    axes.plot(
+        events,
+        np.full(len(events), -0.05 * risk.max()),
+        "|",
+        color=INK,
+        markersize=10,
+        label="Collapse",
+    )
+    axes.set_ylim(-0.1 * risk.max(), 1.05 * risk.max())
+    axes.set_yticks([tick for tick in axes.get_yticks() if 0 <= tick <= risk.max()])
+    axes.set_xlim(risk.index[0], risk.index[-1])
+    axes.set_ylabel("Expected collapses per week", color=MUTED)
+    _legend(axes)
+    return figure
+
+
 def _canvas(title: str, grid: str):
     figure = Figure(figsize=(8, 4.5), dpi=200, facecolor=SURFACE, layout="constrained")
     axes = figure.add_subplot()

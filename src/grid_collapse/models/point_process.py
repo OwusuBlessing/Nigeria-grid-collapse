@@ -55,3 +55,31 @@ class PointProcess:
             by_beta -= alpha * (remaining * tail).sum()
             gradient = np.append(gradient, [by_alpha, by_beta])
         return value, gradient
+
+    def rate_at(
+        self, parameters: np.ndarray, times: np.ndarray, at: np.ndarray
+    ) -> np.ndarray:
+        """Collapse rate per day at each moment in `at`, given earlier events."""
+        at = np.asarray(at, dtype=float)
+        rate = np.asarray(parameters)[self.baseline.interval_of(at)]
+        if self.excited:
+            alpha, beta = parameters[-2:]
+            since = np.subtract.outer(at, times)
+            decay = np.where(since > 0, np.exp(-beta * np.maximum(since, 0)), 0)
+            rate = rate + alpha * beta * decay.sum(axis=1)
+        return rate
+
+    def expected_by(
+        self, parameters: np.ndarray, times: np.ndarray, at: np.ndarray
+    ) -> np.ndarray:
+        """Expected number of events from the start up to each moment in `at`."""
+        at = np.asarray(at, dtype=float)
+        starts = np.asarray(self.baseline.edges[:-1])
+        lengths = self.baseline.lengths
+        spent = np.clip(np.subtract.outer(at, starts), 0, lengths)
+        expected = spent @ np.asarray(parameters)[: len(lengths)]
+        if self.excited:
+            alpha, beta = parameters[-2:]
+            since = np.maximum(np.subtract.outer(at, times), 0)
+            expected = expected + alpha * (1 - np.exp(-beta * since)).sum(axis=1)
+        return expected

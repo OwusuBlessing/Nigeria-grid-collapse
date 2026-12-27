@@ -2,8 +2,23 @@
 
 A point-process analysis of national grid collapses, 2013–2026.
 
-**Status:** data collected and explored. The four models below are built and
-checked on simulated data, but not yet fitted to the real data.
+**Status:** the four models are fitted to the collapses with exact dates (2021 to June
+2026). Checks against other event rules and sources are still to come.
+
+## Result so far
+
+For the 26 dated collapses, the simplest model has the lowest AIC:
+
+| Model | AIC above best | Triggered collapses per collapse (alpha) |
+|---|---|---|
+| Constant Poisson | 0.0 | none |
+| Hawkes, constant baseline | 2.6 | 0.09 |
+| Time-varying Poisson | 3.8 | none |
+| Hawkes, time-varying baseline | 7.0 | 0.07 |
+
+Adding triggering does not improve the fit by more than chance would (p = 0.22). With
+26 events this does not rule out weak triggering: in simulations, alpha = 0.2 was
+missed about a third of the time.
 
 ## First look
 
@@ -65,4 +80,5 @@ Then run the numbered scripts in order:
 uv run python scripts/01_build_dataset.py
 uv run python scripts/02_explore.py
 uv run python scripts/03_check_method.py  # simulated data only
+uv run python scripts/04_fit_models.py
 ```

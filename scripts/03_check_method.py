@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from grid_collapse.analysis import compare
+from grid_collapse.analysis.clock import year_edges
 from grid_collapse.analysis.simulate import simulate
 from grid_collapse.models.baseline import Baseline
 
@@ -21,13 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 N_DATA_SETS = 500
 MEMORY_DAYS = 5  # average delay before a triggered collapse
 DATED_EVENTS, ALL_EVENTS = 26, 151
-
-
-def year_edges(first: str, last: str) -> tuple[float, ...]:
-    """Days from `first` to each new year and to the end of `last`."""
-    start, end = pd.Timestamp(first), pd.Timestamp(last) + pd.Timedelta(days=1)
-    years = pd.date_range(start, end, freq="YS", inclusive="neither")
-    return tuple(float((day - start).days) for day in [start, *years, end])
 
 
 def scenarios() -> dict[str, tuple]:
